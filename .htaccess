@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Prevent access to hidden files and directories
+    RewriteRule "^\." - [F]
+    
+    # Redirect HTTP to HTTPS (if needed)
+    # RewriteCond %{HTTPS} !=on
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Frontend routes - serve frontend files
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(?!backend)(.*)$ frontend/$1 [L]
+</IfModule>
