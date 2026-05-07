@@ -187,12 +187,14 @@
     <script src="assets/js/dashboard-page.js"></script>
     <script src="assets/js/nav.js"></script>
     <script>
-      // Landing: check auth → dashboard or login
+      // index.html est le tableau de bord réel: on vérifie seulement la session.
       window.addEventListener("load", () => {
-        fetch("../backend/public/index.php?route=auth/me")
+        fetch("../backend/public/index.php?route=auth/me", {
+          credentials: "same-origin",
+        })
           .then((r) => r.json())
           .then((data) => {
-            if (data.success) window.location.href = "dashboard.html";
+            if (!data.success) window.location.href = "login.html";
           })
           .catch(() => {
             window.location.href = "login.html";

@@ -340,33 +340,41 @@
           if (role) showForm(role);
         });
 
+      const API_BASE = "../backend/public/index.php?route=";
+
       async function loginUser(role) {
-        const username = document.getElementById(role + "Username").value;
+        const username = document.getElementById(role + "Username").value.trim();
         const password = document.getElementById(role + "Password").value;
         const messageEl = document.getElementById(role + "Message");
 
         try {
-          const response = await fetch(
-            "http://localhost/CRL/backend/public/index.php?route=auth/login",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ username, password }),
-            },
-          );
+          const response = await fetch(API_BASE + "auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ username, password }),
+          });
+
+          const contentType = response.headers.get("content-type") || "";
+          if (!contentType.includes("application/json")) {
+            throw new Error("Réponse serveur invalide");
+          }
+
           const data = await response.json();
 
           if (data.success) {
+            localStorage.setItem("user", JSON.stringify(data.user));
             messageEl.className = "message success";
             messageEl.textContent = "Connexion réussie! Redirection...";
-            setTimeout(() => (window.location.href = "dashboard.html"), 1500);
+            setTimeout(() => (window.location.href = "index.html"), 1500);
           } else {
             messageEl.className = "message error";
             messageEl.textContent = data.message || "Erreur de connexion";
           }
         } catch (error) {
+          console.error("Login error:", error);
           messageEl.className = "message error";
-          messageEl.textContent = "Erreur serveur";
+          messageEl.textContent = "Erreur serveur ou API inaccessible";
         }
       }
     </script>
