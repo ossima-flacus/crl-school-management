@@ -60,12 +60,13 @@ try {
         }
     }
     
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     echo "❌ Erreur de connexion: " . $e->getMessage() . "\n";
     echo "\nVérifiez:\n";
-    echo "   1. MySQL est-il en cours d'exécution?\n";
-    echo "   2. Les credentials dans backend/config.php sont-ils corrects?\n";
+    echo "   1. MySQL/MariaDB est-il en cours d'exécution?\n";
+    echo "   2. Les variables DB_HOST, DB_PORT, DB_NAME, DB_USER et DB_PASSWORD dans .env sont-elles correctes?\n";
     echo "   3. La base 'crl_db' existe-t-elle?\n";
+    echo "   4. Si vous utilisez XAMPP/MAMP/Docker, le port MySQL exposé correspond-il à DB_PORT?\n";
     exit(1);
 }
 

@@ -28,6 +28,7 @@ loadEnv(__DIR__ . '/../.env');
 return [
     'host' => $_ENV['DB_HOST'] ?? '127.0.0.1',
     'dbname' => $_ENV['DB_NAME'] ?? 'crl_db',
+    'port' => $_ENV['DB_PORT'] ?? 3306,
     'user' => $_ENV['DB_USER'] ?? 'root',
     'pass' => $_ENV['DB_PASSWORD'] ?? '',
 ];

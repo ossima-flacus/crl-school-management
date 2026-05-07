@@ -211,7 +211,7 @@
     </div>
 
     <script>
-      const API = "http://localhost/CRL/backend/public/index.php?route=";
+      const API = "../backend/public/index.php?route=";
 
       async function quickLogin() {
         const username = document.getElementById("quickUsername").value;
@@ -228,7 +228,7 @@
           if (data.success) {
             msg.className = "message success";
             msg.textContent = "Login OK! Redirection...";
-            setTimeout(() => (location.href = "dashboard.html"), 1000);
+            setTimeout(() => (location.href = "index.html"), 1000);
           } else {
             msg.className = "message error";
             msg.textContent = data.message;

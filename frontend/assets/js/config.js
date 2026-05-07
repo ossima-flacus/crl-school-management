@@ -38,7 +38,7 @@ async function apiCall(endpoint, options = {}) {
         ...headers,
       },
       body: body ? JSON.stringify(body) : undefined,
-      credentials: 'same-origin'
+      credentials: "same-origin"
     });
 
     // Check HTTP status
@@ -102,7 +102,7 @@ const UserSession = {
     try {
       const response = await apiCall("auth/me");
       if (response.success) {
-        this.user = response.data;
+        this.user = response.user;
         return true;
       }
     } catch (error) {

@@ -11,6 +11,8 @@ echo "========================================\n\n";
 $errors = [];
 $warnings = [];
 $success = [];
+$rootDir = dirname(__DIR__);
+
 
 // 1. Vérifier PHP version
 echo "[1] Vérification de PHP...\n";
@@ -38,10 +40,10 @@ foreach ($extensions as $ext) {
 // 3. Vérifier les fichiers de configuration
 echo "\n[3] Vérification des fichiers de configuration...\n";
 $configFiles = [
-    '.env' => __DIR__ . '/.env',
-    'composer.json' => __DIR__ . '/composer.json',
-    'backend/config.php' => __DIR__ . '/backend/config.php',
-    '.htaccess' => __DIR__ . '/.htaccess'
+    '.env' => $rootDir . '/.env',
+    'composer.json' => $rootDir . '/composer.json',
+    'backend/config.php' => $rootDir . '/backend/config.php',
+    '.htaccess' => $rootDir . '/.htaccess'
 ];
 
 foreach ($configFiles as $name => $path) {
@@ -56,7 +58,7 @@ foreach ($configFiles as $name => $path) {
 
 // 4. Charger la configuration .env
 echo "\n[4] Chargement de la configuration .env...\n";
-$envFile = __DIR__ . '/.env';
+$envFile = $rootDir . '/.env';
 if (file_exists($envFile)) {
     $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     $envVars = [];
@@ -81,8 +83,8 @@ if (file_exists($envFile)) {
 // 5. Test de connexion à la base de données
 echo "\n[5] Test de connexion à la base de données...\n";
 try {
-    require __DIR__ . '/backend/config.php';
-    require __DIR__ . '/backend/app/config/Database.php';
+    require $rootDir . '/backend/config.php';
+    require $rootDir . '/backend/app/config/Database.php';
     
     $pdo = Database::connect();
     $success[] = "Connexion BD réussie";
@@ -127,7 +129,7 @@ $controllers = [
 ];
 
 foreach ($controllers as $controller) {
-    $path = __DIR__ . '/backend/app/controllers/' . $controller;
+    $path = $rootDir . '/backend/app/controllers/' . $controller;
     if (file_exists($path)) {
         $success[] = "Contrôleur $controller existe";
         echo "✓ Contrôleur $controller\n";
@@ -147,7 +149,7 @@ $models = [
 ];
 
 foreach ($models as $model) {
-    $path = __DIR__ . '/backend/app/models/' . $model;
+    $path = $rootDir . '/backend/app/models/' . $model;
     if (file_exists($path)) {
         $success[] = "Modèle $model existe";
         echo "✓ Modèle $model\n";
@@ -168,7 +170,7 @@ $frontendFiles = [
 ];
 
 foreach ($frontendFiles as $file) {
-    $path = __DIR__ . '/' . $file;
+    $path = $rootDir . '/' . $file;
     if (file_exists($path)) {
         echo "✓ Fichier $file\n";
     } else {
